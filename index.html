@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMarket — Покупка и продажа авто</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { margin: 0; background: #f0f2f5; color: #1c1e21; }
+        header { background: #1a1d24; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 24px; font-weight: bold; color: #ff4d4f; }
+        .logo span { color: #fff; }
+        .wallet { display: flex; align-items: center; gap: 12px; background: #2a2f3a; padding: 8px 16px; border-radius: 8px; }
+        .balance-text { font-size: 16px; font-weight: bold; color: #52c41a; }
+        .btn-topup { background: #52c41a; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-topup:hover { background: #389e0d; }
+
+        .container { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+        .search-bar { width: 100%; padding: 12px 15px; font-size: 16px; border: 1px solid #d9d9d9; border-radius: 8px; margin-bottom: 25px; }
+
+        h2 { margin-top: 0; border-left: 4px solid #ff4d4f; padding-left: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { margin: 0 0 8px 0; font-size: 20px; }
+        .specs { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .price { font-size: 20px; font-weight: bold; color: #1a1d24; margin-bottom: 15px; }
+        .btn-buy { background: #1890ff; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-buy:hover { background: #096dd9; }
+
+        .sell-section { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 40px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        input { padding: 10px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 14px; }
+        .sell-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-publish { background: #fa8c16; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .btn-tradein { background: #52c41a; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+        .history-section { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .history-list { list-style: none; padding: 0; margin: 0; }
+        .history-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; }
+        .plus { color: #52c41a; font-weight: bold; }
+        .minus { color: #ff4d4f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Auto<span>Market</span></div>
+    <div class="wallet">
+        <span>Баланс: <span class="balance-text" id="balance">3 500 000 ₽</span></span>
+        <button class="btn-topup" onclick="topUp()">+ 1 000 000 ₽</button>
+    </div>
+</header>
+
+<div class="container">
+    <input type="text" class="search-bar" id="searchInput" placeholder="Поиск автомобиля по марке или модели (например, Toyota, BMW)..." oninput="renderCars()">
+
+    <h2>Автомобили в продаже</h2>
+    <div class="grid" id="carCatalog"></div>
+
+    <div class="sell-section">
+        <h2>Продать свой автомобиль</h2>
+        <div class="form-row">
+            <input type="text" id="carName" placeholder="Марка и модель (напр. Kia Rio)">
+            <input type="number" id="carYear" placeholder="Год выпуска (напр. 2021)">
+            <input type="number" id="carMileage" placeholder="Пробег, км (напр. 45000)">
+            <input type="number" id="carPrice" placeholder="Цена, ₽ (напр. 1400000)">
+        </div>
+        <div class="sell-buttons">
+            <button class="btn-publish" onclick="addCarToCatalog()">Выставить в каталог</button>
+            <button class="btn-tradein" onclick="instantSell()">Сдать в автосалон (Выкуп сразу)</button>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h2>История сделок</h2>
+        <ul class="history-list" id="historyList">
+            <li><span>Начальный капитал при регистрации</span><span class="plus">+ 3 500 000 ₽</span></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    let balance = 3500000;
+    let cars = [
+        { id: 1, name: "Toyota Camry", year: 2020, mileage: 52000, price: 2450000 },
+        { id: 2, name: "BMW 3 Series", year: 2019, mileage: 68000, price: 2900000 },
+        { id: 3, name: "Lada Vesta", year: 2023, mileage: 12000, price: 1350000 },
+        { id: 4, name: "Hyundai Solaris", year: 2021, mileage: 41000, price: 1550000 }
+    ];
+
+    function formatMoney(num) {
+        return num.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function updateBalanceUI() {
+        document.getElementById('balance').innerText = formatMoney(balance);
+    }
+
+    function addHistory(text, amount, isPositive) {
+        const list = document.getElementById('historyList');
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${text}</span><span class="${isPositive ? 'plus' : 'minus'}">${isPositive ? '+' : '-'} ${formatMoney(amount)}</span>`;
+        list.prepend(li);
+    }
+
+    function renderCars() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const catalog = document.getElementById('carCatalog');
+        catalog.innerHTML = '';
+
+        cars.filter(c => c.name.toLowerCase().includes(query)).forEach(car => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div>
+                    <h3>${car.name}</h3>
+                    <div class="specs">${car.year} г. • Пробег: ${car.mileage.toLocaleString('ru-RU')} км</div>
+                </div>
+                <div>
+                    <div class="price">${formatMoney(car.price)}</div>
+                    <button class="btn-buy" onclick="buyCar(${car.id})">Купить авто</button>
+                </div>
+            `;
+            catalog.appendChild(card);
+        });
+    }
+
+    function buyCar(id) {
+        const carIndex = cars.findIndex(c => c.id === id);
+        const car = cars[carIndex];
+
+        if (balance >= car.price) {
+            balance -= car.price;
+            updateBalanceUI();
+            addHistory(`Покупка: ${car.name} (${car.year} г.)`, car.price, false);
+            cars.splice(carIndex, 1);
+            renderCars();
+            alert(`Поздравляем! Вы купили ${car.name}!`);
+        } else {
+            alert('Недостаточно средств на балансе! Пополните счет или продайте свой автомобиль.');
+        }
+    }
+
+    function topUp() {
+        balance += 1000000;
+        updateBalanceUI();
+        addHistory('Пополнение кошелька', 1000000, true);
+    }
+
+    function getFormInputs() {
+        const name = document.getElementById('carName').value.trim();
+        const year = parseInt(document.getElementById('carYear').value);
+        const mileage = parseInt(document.getElementById('carMileage').value);
+        const price = parseInt(document.getElementById('carPrice').value);
+
+        if (!name || !year || isNaN(mileage) || !price || price <= 0) {
+            alert('Заполните корректно все поля автомобиля!');
+            return null;
+        }
+        return { name, year, mileage, price };
+    }
+
+    function clearForm() {
+        document.getElementById('carName').value = '';
+        document.getElementById('carYear').value = '';
+        document.getElementById('carMileage').value = '';
+        document.getElementById('carPrice').value = '';
+    }
+
+    function addCarToCatalog() {
+        const data = getFormInputs();
+        if (!data) return;
+
+        cars.unshift({ id: Date.now(), ...data });
+        renderCars();
+        clearForm();
+        alert(`Автомобиль ${data.name} выставлен на продажу в каталог!`);
+    }
+
+    function instantSell() {
+        const data = getFormInputs();
+        if (!data) return;
+
+        balance += data.price;
+        updateBalanceUI();
+        addHistory(`Продажа автосалону (Выкуп): ${data.name}`, data.price, true);
+        clearForm();
+        alert(`Автосалон выкупил ваш ${data.name}! На баланс зачислено ${formatMoney(data.price)}.`);
+    }
+
+    renderCars();
+</script>
+
+</body>
+</html>
