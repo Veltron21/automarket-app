@@ -13,121 +13,184 @@
         .wallet { display: flex; align-items: center; gap: 12px; background: #2a2f3a; padding: 8px 16px; border-radius: 8px; }
         .balance-text { font-size: 16px; font-weight: bold; color: #52c41a; }
         .btn-topup { background: #52c41a; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        .btn-topup:hover { background: #389e0d; }
-        .container { max-width: 1200px; margin: 25px auto; padding: 0 20px; }
-        .search-bar { width: 100%; padding: 12px 15px; font-size: 16px; border: 1px solid #d9d9d9; border-radius: 8px; margin-bottom: 25px; }
-        h2 { margin-top: 0; border-left: 4px solid #ff4d4f; padding-left: 10px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 40px; }
-        .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-        .card h3 { margin: 0 0 8px 0; font-size: 19px; }
-        .specs { color: #666; font-size: 14px; margin-bottom: 15px; }
-        .price { font-size: 20px; font-weight: bold; color: #1a1d24; margin-bottom: 15px; }
-        .btn-buy { background: #1890ff; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
-        .btn-buy:hover { background: #096dd9; }
+        .container { max-width: 1240px; margin: 25px auto; padding: 0 20px; }
+        .search-bar { width: 100%; padding: 12px 15px; font-size: 16px; border: 1px solid #d9d9d9; border-radius: 8px; margin-bottom: 20px; }
+        .brands-panel { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 30px; }
+        .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+        .brand-btn { background: #f7f8fa; border: 1px solid #e4e6eb; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; }
+        .brand-btn.active { background: #1890ff; color: #fff; border-color: #1890ff; font-weight: bold; }
+        .b-count { background: rgba(0,0,0,0.08); font-size: 12px; padding: 2px 7px; border-radius: 10px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        h2 { margin: 0; border-left: 4px solid #ff4d4f; padding-left: 10px; }
+        .count-badge { background: #e6f7ff; color: #1890ff; padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; margin-bottom: 40px; }
+        .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+        .car-banner { width: 100%; height: 155px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; color: #fff; position: relative; overflow: hidden; }
+        .car-banner-bg { position: absolute; font-size: 44px; font-weight: 900; opacity: 0.14; text-transform: uppercase; letter-spacing: 2px; pointer-events: none; }
+        .car-banner-title { font-size: 17px; font-weight: bold; z-index: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+        .car-banner-sub { font-size: 12px; opacity: 0.85; margin-top: 5px; z-index: 1; }
+        .car-img { width: 100%; height: 155px; object-fit: cover; display: block; }
+        .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .brand-tag { display: inline-block; font-size: 11px; font-weight: bold; color: #1890ff; background: #e6f7ff; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; width: fit-content; }
+        .card h3 { margin: 0 0 6px 0; font-size: 18px; }
+        .specs { color: #666; font-size: 13px; margin-bottom: 14px; }
+        .price { font-size: 19px; font-weight: bold; color: #1a1d24; margin-bottom: 12px; }
+        .btn-buy { background: #1890ff; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; }
         .box-section { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 40px; }
-        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 15px 0; }
         input { padding: 10px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 14px; }
         .sell-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
         .btn-publish { background: #fa8c16; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
         .btn-tradein { background: #52c41a; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        .history-list { list-style: none; padding: 0; margin: 0; }
+        .history-list { list-style: none; padding: 0; margin: 15px 0 0 0; }
         .history-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; }
         .plus { color: #52c41a; font-weight: bold; }
         .minus { color: #ff4d4f; font-weight: bold; }
     </style>
 </head>
 <body>
-
 <header>
     <div class="logo">Auto<span>Market</span></div>
     <div class="wallet">
-        <span>Баланс: <span class="balance-text" id="balance">3 500 000 ₽</span></span>
-        <button class="btn-topup" onclick="topUp()">+ 1 000 000 ₽</button>
+        <span>Баланс: <span class="balance-text" id="balance">25 000 000 ₽</span></span>
+        <button class="btn-topup" onclick="topUp()">+ 5 000 000 ₽</button>
     </div>
 </header>
-
 <div class="container">
-    <input type="text" class="search-bar" id="searchInput" placeholder="Поиск автомобиля по марке или модели..." oninput="renderCars()">
-
-    <h2>Автомобили в продаже</h2>
+    <input type="text" class="search-bar" id="searchInput" placeholder="Поиск по 60 современным авто (RS 7, M5, GT 63, Land Cruiser)..." oninput="renderCars()">
+    <div class="brands-panel">
+        <strong>Каталог по маркам автомобилей</strong>
+        <div class="brands-grid" id="brandsMenu"></div>
+    </div>
+    <div class="section-header">
+        <h2 id="catalogTitle">Все автомобили в продаже</h2>
+        <span class="count-badge" id="carCount">В наличии: 60 авто</span>
+    </div>
     <div class="grid" id="carCatalog"></div>
-
     <div class="box-section">
-        <h2>Мой гараж (Купленные авто)</h2>
+        <div class="section-header">
+            <h2>Мой гараж (Купленные авто)</h2>
+            <span class="count-badge" id="garageCount">0 авто</span>
+        </div>
         <div class="grid" id="myGarage" style="margin-top: 15px; margin-bottom: 0;"></div>
     </div>
-
     <div class="box-section">
         <h2>Продать свой автомобиль</h2>
         <div class="form-row">
-            <input type="text" id="carName" placeholder="Марка и модель (напр. Kia Rio)">
-            <input type="number" id="carYear" placeholder="Год выпуска (напр. 2021)">
-            <input type="number" id="carMileage" placeholder="Пробег, км (напр. 45000)">
-            <input type="number" id="carPrice" placeholder="Цена, ₽ (напр. 1400000)">
+            <input type="text" id="carBrand" placeholder="Марка (напр. Audi)">
+            <input type="text" id="carName" placeholder="Модель (напр. RS 7 Performance)">
+            <input type="number" id="carYear" placeholder="Год выпуска (напр. 2025)">
+            <input type="number" id="carMileage" placeholder="Пробег, км (напр. 1500)">
+            <input type="number" id="carPrice" placeholder="Цена, ₽ (напр. 18000000)">
+            <input type="text" id="carImgUrl" placeholder="Ссылка на фото (необязательно)">
         </div>
         <div class="sell-buttons">
             <button class="btn-publish" onclick="addCarToCatalog()">Выставить в каталог</button>
             <button class="btn-tradein" onclick="instantSell()">Сдать в автосалон (Выкуп сразу)</button>
         </div>
     </div>
-
     <div class="box-section">
         <h2>История сделок</h2>
         <ul class="history-list" id="historyList">
-            <li><span>Начальный капитал при регистрации</span><span class="plus">+ 3 500 000 ₽</span></li>
+            <li><span>Начальный капитал при регистрации</span><span class="plus">+ 25 000 000 ₽</span></li>
         </ul>
     </div>
 </div>
 <script>
-    let balance = 3500000;
+    let balance = 25000000;
+    let selectedBrand = 'Все';
     let garage = [];
+    const brandColors = {
+        "Audi": "linear-gradient(135deg, #bb0a30, #1a1d24)",
+        "BMW": "linear-gradient(135deg, #0066b1, #1a1d24)",
+        "Mercedes-Benz": "linear-gradient(135deg, #3a3f4b, #111318)",
+        "Porsche": "linear-gradient(135deg, #b12b28, #2b1111)",
+        "Toyota": "linear-gradient(135deg, #eb0a1e, #241416)",
+        "Lexus": "linear-gradient(135deg, #2c3e50, #000000)",
+        "Kia": "linear-gradient(135deg, #c21833, #181a20)",
+        "Hyundai": "linear-gradient(135deg, #002c5f, #111927)",
+        "Volkswagen": "linear-gradient(135deg, #00437a, #0e1726)",
+        "Skoda": "linear-gradient(135deg, #4ba82e, #122914)",
+        "Lada": "linear-gradient(135deg, #e35205, #24160e)",
+        "Li Auto & Zeekr": "linear-gradient(135deg, #006d77, #111d24)",
+        "Geely & Tank": "linear-gradient(135deg, #1d4ed8, #111827)",
+        "Mazda": "linear-gradient(135deg, #910a2d, #1f1116)"
+    };
     let cars = [
-        { id: 1, name: "Toyota Camry", year: 2020, mileage: 52000, price: 2450000 },
-        { id: 2, name: "BMW 3 Series", year: 2019, mileage: 68000, price: 2900000 },
-        { id: 3, name: "Lada Vesta", year: 2023, mileage: 12000, price: 1350000 },
-        { id: 4, name: "Hyundai Solaris", year: 2021, mileage: 41000, price: 1550000 },
-        { id: 5, name: "Kia Rio", year: 2020, mileage: 55000, price: 1480000 },
-        { id: 6, name: "Volkswagen Polo", year: 2021, mileage: 39000, price: 1620000 },
-        { id: 7, name: "Skoda Octavia", year: 2022, mileage: 28000, price: 2390000 },
-        { id: 8, name: "Mazda 6", year: 2020, mileage: 49000, price: 2420000 },
-        { id: 9, name: "Toyota RAV4", year: 2021, mileage: 37000, price: 3250000 },
-        { id: 10, name: "Kia Sportage", year: 2022, mileage: 26000, price: 2950000 },
-        { id: 11, name: "Hyundai Tucson", year: 2022, mileage: 24000, price: 2990000 },
-        { id: 12, name: "Lada Granta", year: 2023, mileage: 15000, price: 820000 },
-        { id: 13, name: "Audi A4", year: 2020, mileage: 51000, price: 2850000 },
-        { id: 14, name: "Mercedes-Benz C 180", year: 2019, mileage: 63000, price: 2790000 },
-        { id: 15, name: "Nissan Qashqai", year: 2020, mileage: 57000, price: 1980000 },
-        { id: 16, name: "Renault Duster", year: 2021, mileage: 44000, price: 1750000 },
-        { id: 17, name: "Ford Focus", year: 2018, mileage: 88000, price: 1120000 },
-        { id: 18, name: "Chevrolet Cruze", year: 2015, mileage: 124000, price: 850000 },
-        { id: 19, name: "Mitsubishi Outlander", year: 2020, mileage: 61000, price: 2380000 },
-        { id: 20, name: "Honda Civic", year: 2019, mileage: 71000, price: 1890000 },
-        { id: 21, name: "Subaru Forester", year: 2021, mileage: 42000, price: 2980000 },
-        { id: 22, name: "Lexus RX 350", year: 2020, mileage: 48000, price: 5800000 },
-        { id: 23, name: "BMW X5", year: 2021, mileage: 35000, price: 7600000 },
-        { id: 24, name: "Mercedes-Benz E 200", year: 2021, mileage: 33000, price: 4850000 },
-        { id: 25, name: "Audi Q5", year: 2020, mileage: 53000, price: 3650000 },
-        { id: 26, name: "Toyota Land Cruiser Prado", year: 2019, mileage: 79000, price: 4950000 },
-        { id: 27, name: "Geely Coolray", year: 2023, mileage: 11000, price: 2150000 },
-        { id: 28, name: "Haval Jolion", year: 2023, mileage: 14000, price: 1990000 },
-        { id: 29, name: "Chery Tiggo 7 Pro", year: 2022, mileage: 23000, price: 2050000 },
-        { id: 30, name: "Exeed TXL", year: 2023, mileage: 9500, price: 3100000 },
-        { id: 31, name: "Volkswagen Tiguan", year: 2021, mileage: 46000, price: 3120000 },
-        { id: 32, name: "Skoda Rapid", year: 2020, mileage: 59000, price: 1540000 },
-        { id: 33, name: "Kia K5", year: 2022, mileage: 29000, price: 2750000 },
-        { id: 34, name: "Hyundai Sonata", year: 2021, mileage: 45000, price: 2480000 },
-        { id: 35, name: "Mazda CX-5", year: 2021, mileage: 40000, price: 3080000 },
-        { id: 36, name: "Lada Niva Travel", year: 2023, mileage: 8000, price: 1180000 },
-        { id: 37, name: "UAZ Patriot", year: 2022, mileage: 27000, price: 1490000 },
-        { id: 38, name: "Renault Logan", year: 2019, mileage: 82000, price: 960000 },
-        { id: 39, name: "Nissan X-Trail", year: 2020, mileage: 56000, price: 2290000 },
-        { id: 40, name: "Volvo XC60", year: 2020, mileage: 50000, price: 3850000 },
-        { id: 41, name: "Porsche Cayenne", year: 2020, mileage: 41000, price: 8900000 },
-        { id: 42, name: "Toyota Corolla", year: 2021, mileage: 38000, price: 1950000 },
-        { id: 43, name: "Kia Cerato", year: 2021, mileage: 43000, price: 1890000 },
-        { id: 44, name: "Hyundai Creta", year: 2022, mileage: 25000, price: 2080000 },
-        { id: 45, name: "Volkswagen Passat", year: 2019, mileage: 74000, price: 2150000 }
+        { id: 1, brand: "Audi", name: "Audi RS 7 Performance", year: 2025, mileage: 1200, price: 18900000 },
+        { id: 2, brand: "Audi", name: "Audi RS 6 Avant Performance", year: 2024, mileage: 4500, price: 17500000 },
+        { id: 3, brand: "Audi", name: "Audi RS Q8", year: 2024, mileage: 6800, price: 16200000 },
+        { id: 4, brand: "Audi", name: "Audi A6 55 TFSI Quattro", year: 2024, mileage: 9000, price: 7400000 },
+        { id: 5, brand: "Audi", name: "Audi Q8 S-Line", year: 2025, mileage: 500, price: 11800000 },
+        { id: 6, brand: "BMW", name: "BMW M5 G90", year: 2025, mileage: 800, price: 19500000 },
+        { id: 7, brand: "BMW", name: "BMW M4 Competition", year: 2024, mileage: 5200, price: 12800000 },
+        { id: 8, brand: "BMW", name: "BMW X5 M Competition", year: 2024, mileage: 7400, price: 16900000 },
+        { id: 9, brand: "BMW", name: "BMW X6 M60i", year: 2025, mileage: 1500, price: 14200000 },
+        { id: 10, brand: "BMW", name: "BMW 530i G60", year: 2024, mileage: 8100, price: 7900000 },
+        { id: 11, brand: "Mercedes-Benz", name: "Mercedes-AMG GT 63 S", year: 2024, mileage: 3100, price: 21500000 },
+        { id: 12, brand: "Mercedes-Benz", name: "Mercedes-AMG E 63 S", year: 2023, mileage: 11000, price: 14900000 },
+        { id: 13, brand: "Mercedes-Benz", name: "Mercedes-AMG G 63", year: 2025, mileage: 400, price: 29500000 },
+        { id: 14, brand: "Mercedes-Benz", name: "Mercedes-Benz E 300 W214", year: 2024, mileage: 6500, price: 8600000 },
+        { id: 15, brand: "Mercedes-Benz", name: "Mercedes-Benz GLE 450 Coupe", year: 2024, mileage: 7200, price: 12400000 },
+        { id: 16, brand: "Porsche", name: "Porsche 911 GT3 RS", year: 2024, mileage: 900, price: 34000000 },
+        { id: 17, brand: "Porsche", name: "Porsche Cayenne Turbo GT", year: 2024, mileage: 4800, price: 22800000 },
+        { id: 18, brand: "Porsche", name: "Porsche Panamera Turbo E-Hybrid", year: 2025, mileage: 1100, price: 24500000 },
+        { id: 19, brand: "Porsche", name: "Porsche Taycan Turbo S", year: 2024, mileage: 3900, price: 16500000 },
+        { id: 20, brand: "Toyota", name: "Toyota Land Cruiser 300 GR Sport", year: 2025, mileage: 600, price: 13800000 },
+        { id: 21, brand: "Toyota", name: "Toyota Camry XV80", year: 2025, mileage: 1400, price: 4650000 },
+        { id: 22, brand: "Toyota", name: "Toyota Land Cruiser Prado 250", year: 2024, mileage: 3200, price: 8900000 },
+        { id: 23, brand: "Toyota", name: "Toyota RAV4 Hybrid", year: 2024, mileage: 7800, price: 4450000 },
+        { id: 24, brand: "Toyota", name: "Toyota Supra GR", year: 2023, mileage: 9500, price: 7800000 },
+        { id: 25, brand: "Lexus", name: "Lexus LX 600 F Sport", year: 2024, mileage: 4100, price: 16800000 },
+        { id: 26, brand: "Lexus", name: "Lexus RX 500h F Sport", year: 2024, mileage: 5600, price: 9400000 },
+        { id: 27, brand: "Lexus", name: "Lexus ES 350", year: 2024, mileage: 8200, price: 6100000 },
+        { id: 28, brand: "Lexus", name: "Lexus GX 550 Overtrail", year: 2025, mileage: 900, price: 13500000 },
+        { id: 29, brand: "Kia", name: "Kia K5 GT-Line", year: 2024, mileage: 8500, price: 3450000 },
+        { id: 30, brand: "Kia", name: "Kia Sportage X-Line", year: 2024, mileage: 7900, price: 3650000 }
     ];
+    cars.push(
+        { id: 31, brand: "Kia", name: "Kia Sorento Prestige", year: 2024, mileage: 9200, price: 4750000 },
+        { id: 32, brand: "Kia", name: "Kia Stinger GT", year: 2023, mileage: 14000, price: 4900000 },
+        { id: 33, brand: "Kia", name: "Kia Carnival Hi-Limousine", year: 2024, mileage: 6100, price: 6400000 },
+        { id: 34, brand: "Hyundai", name: "Hyundai Sonata N-Line", year: 2024, mileage: 6700, price: 3550000 },
+        { id: 35, brand: "Hyundai", name: "Hyundai Santa Fe Calligraphy", year: 2025, mileage: 1800, price: 5600000 },
+        { id: 36, brand: "Hyundai", name: "Hyundai Tucson N-Line", year: 2024, mileage: 8400, price: 3590000 },
+        { id: 37, brand: "Hyundai", name: "Hyundai Palisade", year: 2024, mileage: 7100, price: 5950000 },
+        { id: 38, brand: "Hyundai", name: "Hyundai Elantra N", year: 2024, mileage: 4900, price: 3900000 },
+        { id: 39, brand: "Volkswagen", name: "Volkswagen Touareg R-Line", year: 2024, mileage: 5800, price: 8400000 },
+        { id: 40, brand: "Volkswagen", name: "Volkswagen Tiguan R-Line", year: 2024, mileage: 7300, price: 4350000 },
+        { id: 41, brand: "Volkswagen", name: "Volkswagen Golf R", year: 2024, mileage: 4200, price: 5700000 },
+        { id: 42, brand: "Volkswagen", name: "Volkswagen Teramont", year: 2024, mileage: 8900, price: 5450000 },
+        { id: 43, brand: "Skoda", name: "Skoda Octavia RS", year: 2024, mileage: 6400, price: 4150000 },
+        { id: 44, brand: "Skoda", name: "Skoda Kodiaq Sportline", year: 2025, mileage: 1200, price: 4850000 },
+        { id: 45, brand: "Skoda", name: "Skoda Superb Laurin & Klement", year: 2024, mileage: 5100, price: 4550000 },
+        { id: 46, brand: "Lada", name: "Lada Vesta Sportline", year: 2025, mileage: 300, price: 2180000 },
+        { id: 47, brand: "Lada", name: "Lada Aura Premier", year: 2025, mileage: 150, price: 2650000 },
+        { id: 48, brand: "Lada", name: "Lada Granta Sport", year: 2024, mileage: 2400, price: 1450000 },
+        { id: 49, brand: "Lada", name: "Lada Niva Travel Black", year: 2025, mileage: 500, price: 1490000 },
+        { id: 50, brand: "Li Auto & Zeekr", name: "Li Auto L9 Ultra", year: 2025, mileage: 400, price: 7900000 },
+        { id: 51, brand: "Li Auto & Zeekr", name: "Li Auto L7 Max", year: 2024, mileage: 3500, price: 6400000 },
+        { id: 52, brand: "Li Auto & Zeekr", name: "Zeekr 001 FR", year: 2024, mileage: 1900, price: 11500000 },
+        { id: 53, brand: "Li Auto & Zeekr", name: "Zeekr 009", year: 2025, mileage: 700, price: 9800000 },
+        { id: 54, brand: "Geely & Tank", name: "Geely Monjaro Flagship", year: 2025, mileage: 900, price: 4250000 },
+        { id: 55, brand: "Geely & Tank", name: "Geely Preface", year: 2024, mileage: 4100, price: 3150000 },
+        { id: 56, brand: "Geely & Tank", name: "Tank 300 City", year: 2024, mileage: 5300, price: 4490000 },
+        { id: 57, brand: "Geely & Tank", name: "Tank 500 Urban", year: 2025, mileage: 1100, price: 6550000 },
+        { id: 58, brand: "Mazda", name: "Mazda CX-50", year: 2024, mileage: 4600, price: 4200000 },
+        { id: 59, brand: "Mazda", name: "Mazda CX-90", year: 2024, mileage: 3800, price: 6150000 },
+        { id: 60, brand: "Mazda", name: "Mazda 6 20th Anniversary", year: 2023, mileage: 7500, price: 3650000 }
+    );
+    function getCarMediaHTML(car) {
+        if (car.img) {
+            return '<img class="car-img" src="' + car.img + '" alt="' + car.name + '">';
+        }
+        const bg = brandColors[car.brand] || "linear-gradient(135deg, #2b303a, #111318)";
+        return '<div class="car-banner" style="background:' + bg + ';">' +
+            '<div class="car-banner-bg">' + car.brand + '</div>' +
+            '<div class="car-banner-title">' + car.name + '</div>' +
+            '<div class="car-banner-sub">' + car.year + ' г. • AutoMarket</div>' +
+        '</div>';
+    }
 
     function formatMoney(num) { return num.toLocaleString('ru-RU') + ' ₽'; }
     function updateBalanceUI() { document.getElementById('balance').innerText = formatMoney(balance); }
@@ -139,26 +202,52 @@
         list.prepend(li);
     }
 
+    function renderBrandsMenu() {
+        const menu = document.getElementById('brandsMenu');
+        menu.innerHTML = '';
+        const counts = {};
+        cars.forEach(c => { counts[c.brand] = (counts[c.brand] || 0) + 1; });
+
+        const allBtn = document.createElement('button');
+        allBtn.className = 'brand-btn' + (selectedBrand === 'Все' ? ' active' : '');
+        allBtn.innerHTML = '<span>Все марки</span><span class="b-count">' + cars.length + '</span>';
+        allBtn.onclick = () => { selectedBrand = 'Все'; renderBrandsMenu(); renderCars(); };
+        menu.appendChild(allBtn);
+
+        Object.keys(counts).forEach(brand => {
+            const btn = document.createElement('button');
+            btn.className = 'brand-btn' + (selectedBrand === brand ? ' active' : '');
+            btn.innerHTML = '<span>' + brand + '</span><span class="b-count">' + counts[brand] + '</span>';
+            btn.onclick = () => { selectedBrand = brand; renderBrandsMenu(); renderCars(); };
+            menu.appendChild(btn);
+        });
+    }
+
     function renderCars() {
         const query = document.getElementById('searchInput').value.toLowerCase();
         const catalog = document.getElementById('carCatalog');
         catalog.innerHTML = '';
-        cars.filter(c => c.name.toLowerCase().includes(query)).forEach(car => {
+        const filtered = cars.filter(c => (selectedBrand === 'Все' || c.brand === selectedBrand) && (c.name.toLowerCase().includes(query) || c.brand.toLowerCase().includes(query)));
+        document.getElementById('catalogTitle').innerText = selectedBrand === 'Все' ? 'Все автомобили в продаже' : 'Автомобили марки ' + selectedBrand;
+        document.getElementById('carCount').innerText = 'В наличии: ' + filtered.length + ' авто';
+
+        filtered.forEach(car => {
             const card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = '<div><h3>' + car.name + '</h3><div class="specs">' + car.year + ' г. • Пробег: ' + car.mileage.toLocaleString('ru-RU') + ' км</div></div><div><div class="price">' + formatMoney(car.price) + '</div><button class="btn-buy" onclick="buyCar(' + car.id + ')">Купить авто</button></div>';
+            card.innerHTML = getCarMediaHTML(car) + '<div class="card-body"><div><span class="brand-tag">' + car.brand + '</span><h3>' + car.name + '</h3><div class="specs">' + car.year + ' г. • Пробег: ' + car.mileage.toLocaleString('ru-RU') + ' км</div></div><div><div class="price">' + formatMoney(car.price) + '</div><button class="btn-buy" onclick="buyCar(' + car.id + ')">Купить авто</button></div></div>';
             catalog.appendChild(card);
         });
     }
 
     function renderGarage() {
         const garageEl = document.getElementById('myGarage');
+        document.getElementById('garageCount').innerText = garage.length + ' авто';
         garageEl.innerHTML = garage.length ? '' : '<p style="color:#888; margin:0;">В вашем гараже пока нет купленных автомобилей.</p>';
         garage.forEach((car, index) => {
             const sellPrice = Math.round(car.price * 0.9);
             const card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = '<div><h3>' + car.name + '</h3><div class="specs">' + car.year + ' г. • Пробег: ' + car.mileage.toLocaleString('ru-RU') + ' км</div></div><div><div class="price" style="font-size:16px; color:#555;">Выкуп: ' + formatMoney(sellPrice) + '</div><button class="btn-publish" style="width:100%;" onclick="sellFromGarage(' + index + ')">Продать обратно</button></div>';
+            card.innerHTML = getCarMediaHTML(car) + '<div class="card-body"><div><span class="brand-tag">' + car.brand + '</span><h3>' + car.name + '</h3><div class="specs">' + car.year + ' г. • Пробег: ' + car.mileage.toLocaleString('ru-RU') + ' км</div></div><div><div class="price" style="font-size:16px; color:#555;">Выкуп: ' + formatMoney(sellPrice) + '</div><button class="btn-publish" style="width:100%;" onclick="sellFromGarage(' + index + ')">Продать обратно</button></div></div>';
             garageEl.appendChild(card);
         });
     }
@@ -167,12 +256,10 @@
         const idx = cars.findIndex(c => c.id === id);
         const car = cars[idx];
         if (balance >= car.price) {
-            balance -= car.price;
-            updateBalanceUI();
+            balance -= car.price; updateBalanceUI();
             addHistory('Покупка: ' + car.name + ' (' + car.year + ' г.)', car.price, false);
-            garage.push(car);
-            cars.splice(idx, 1);
-            renderCars(); renderGarage();
+            garage.push(car); cars.splice(idx, 1);
+            renderBrandsMenu(); renderCars(); renderGarage();
             alert('Поздравляем! ' + car.name + ' теперь в вашем гараже!');
         } else { alert('Недостаточно средств на балансе!'); }
     }
@@ -180,32 +267,32 @@
     function sellFromGarage(index) {
         const car = garage[index];
         const sellPrice = Math.round(car.price * 0.9);
-        balance += sellPrice;
-        updateBalanceUI();
+        balance += sellPrice; updateBalanceUI();
         addHistory('Продажа из гаража: ' + car.name, sellPrice, true);
-        cars.unshift(car);
-        garage.splice(index, 1);
-        renderCars(); renderGarage();
+        cars.unshift(car); garage.splice(index, 1);
+        renderBrandsMenu(); renderCars(); renderGarage();
         alert('Вы продали ' + car.name + ' за ' + formatMoney(sellPrice) + '!');
     }
 
-    function topUp() { balance += 1000000; updateBalanceUI(); addHistory('Пополнение кошелька', 1000000, true); }
+    function topUp() { balance += 5000000; updateBalanceUI(); addHistory('Пополнение кошелька', 5000000, true); }
 
     function getFormInputs() {
-        const name = document.getElementById('carName').value.trim();
+        const brand = document.getElementById('carBrand').value.trim();
+        const model = document.getElementById('carName').value.trim();
         const year = parseInt(document.getElementById('carYear').value);
         const mileage = parseInt(document.getElementById('carMileage').value);
         const price = parseInt(document.getElementById('carPrice').value);
-        if (!name || !year || isNaN(mileage) || !price || price <= 0) { alert('Заполните все поля!'); return null; }
-        return { name, year, mileage, price };
+        const img = document.getElementById('carImgUrl').value.trim();
+        if (!brand || !model || !year || isNaN(mileage) || !price || price <= 0) { alert('Заполните обязательные поля!'); return null; }
+        return { brand, name: brand + ' ' + model, year, mileage, price, img };
     }
 
-    function clearForm() { ['carName', 'carYear', 'carMileage', 'carPrice'].forEach(id => document.getElementById(id).value = ''); }
+    function clearForm() { ['carBrand', 'carName', 'carYear', 'carMileage', 'carPrice', 'carImgUrl'].forEach(id => document.getElementById(id).value = ''); }
 
     function addCarToCatalog() {
         const data = getFormInputs(); if (!data) return;
         cars.unshift({ id: Date.now(), ...data });
-        renderCars(); clearForm();
+        renderBrandsMenu(); renderCars(); clearForm();
         alert('Автомобиль ' + data.name + ' выставлен в каталог!');
     }
 
@@ -217,8 +304,28 @@
         alert('Автосалон выкупил ваш ' + data.name + ' за ' + formatMoney(data.price) + '!');
     }
 
-    renderCars(); renderGarage();
+    renderBrandsMenu(); renderCars(); renderGarage();
+            async function loadRealCarPhotos() {
+        const base = "https://wikipedia.org" + "/w/api.php";
+        const params = "?action=query&generator=search&gsrnamespace=0&gsrlimit=1&prop=pageimages&pithumbsize=500&format=json&origin=*&gsrsearch=";
+        for (let car of cars) {
+            if (car.img) continue;
+            const cleanName = car.name.split(" ").slice(0, 3).join(" ");
+            try {
+                const res = await fetch(base + params + encodeURIComponent(cleanName));
+                const data = await res.json();
+                const pages = data.query && data.query.pages;
+                if (pages) {
+                    const firstPage = Object.values(pages)[0];
+                    if (firstPage && firstPage.thumbnail && firstPage.thumbnail.source) {
+                        car.img = firstPage.thumbnail.source;
+                        renderCars();
+                    }
+                }
+            } catch (e) {}
+        }
+    }
+    loadRealCarPhotos();
 </script>
 </body>
 </html>
-
