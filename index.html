@@ -305,7 +305,7 @@
     }
 
     renderBrandsMenu(); renderCars(); renderGarage();
-            async function loadRealCarPhotos() {
+                async function loadRealCarPhotos() {
         const base = "https://wikipedia.org" + "/w/api.php";
         const params = "?action=query&generator=search&gsrnamespace=0&gsrlimit=1&prop=pageimages&pithumbsize=500&format=json&origin=*&gsrsearch=";
         for (let car of cars) {
@@ -316,10 +316,12 @@
                 const data = await res.json();
                 const pages = data.query && data.query.pages;
                 if (pages) {
-                    const firstPage = Object.values(pages)[0];
-                    if (firstPage && firstPage.thumbnail && firstPage.thumbnail.source) {
-                        car.img = firstPage.thumbnail.source;
-                        renderCars();
+                    for (let page of Object.values(pages)) {
+                        if (page && page.thumbnail && page.thumbnail.source) {
+                            car.img = page.thumbnail.source;
+                            renderCars();
+                            break;
+                        }
                     }
                 }
             } catch (e) {}
