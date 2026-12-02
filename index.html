@@ -25,11 +25,11 @@
         .count-badge { background: #e6f7ff; color: #1890ff; padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 14px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; margin-bottom: 40px; }
         .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-        .car-banner { width: 100%; height: 155px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; color: #fff; position: relative; overflow: hidden; }
-        .car-banner-bg { position: absolute; font-size: 44px; font-weight: 900; opacity: 0.14; text-transform: uppercase; letter-spacing: 2px; pointer-events: none; }
-        .car-banner-title { font-size: 17px; font-weight: bold; z-index: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
-        .car-banner-sub { font-size: 12px; opacity: 0.85; margin-top: 5px; z-index: 1; }
-        .car-img { width: 100%; height: 155px; object-fit: cover; display: block; }
+        .car-banner { width: 100%; height: 170px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; position: relative; overflow: hidden; }
+        .car-banner-bg { position: absolute; font-size: 40px; font-weight: 900; opacity: 0.14; text-transform: uppercase; pointer-events: none; }
+        .car-banner-title { font-size: 16px; font-weight: bold; z-index: 1; padding: 0 10px; }
+        .car-banner-sub { font-size: 12px; opacity: 0.85; margin-top: 4px; z-index: 1; }
+        .car-photo { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 2; }
         .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
         .brand-tag { display: inline-block; font-size: 11px; font-weight: bold; color: #1890ff; background: #e6f7ff; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; width: fit-content; }
         .card h3 { margin: 0 0 6px 0; font-size: 18px; }
@@ -181,11 +181,10 @@
         { id: 60, brand: "Mazda", name: "Mazda 6 20th Anniversary", year: 2023, mileage: 7500, price: 3650000 }
     );
     function getCarMediaHTML(car) {
-        if (car.img) {
-            return '<img class="car-img" src="' + car.img + '" alt="' + car.name + '">';
-        }
         const bg = brandColors[car.brand] || "linear-gradient(135deg, #2b303a, #111318)";
+        const src = car.img ? car.img : ("img/" + car.id + ".jpg");
         return '<div class="car-banner" style="background:' + bg + ';">' +
+            '<img class="car-photo" src="' + src + '" onerror="this.remove()">' +
             '<div class="car-banner-bg">' + car.brand + '</div>' +
             '<div class="car-banner-title">' + car.name + '</div>' +
             '<div class="car-banner-sub">' + car.year + ' г. • AutoMarket</div>' +
@@ -305,29 +304,6 @@
     }
 
     renderBrandsMenu(); renderCars(); renderGarage();
-                async function loadRealCarPhotos() {
-        const base = "https://wikipedia.org" + "/w/api.php";
-        const params = "?action=query&generator=search&gsrnamespace=0&gsrlimit=1&prop=pageimages&pithumbsize=500&format=json&origin=*&gsrsearch=";
-        for (let car of cars) {
-            if (car.img) continue;
-            const cleanName = car.name.split(" ").slice(0, 3).join(" ");
-            try {
-                const res = await fetch(base + params + encodeURIComponent(cleanName));
-                const data = await res.json();
-                const pages = data.query && data.query.pages;
-                if (pages) {
-                    for (let page of Object.values(pages)) {
-                        if (page && page.thumbnail && page.thumbnail.source) {
-                            car.img = page.thumbnail.source;
-                            renderCars();
-                            break;
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-    }
-    loadRealCarPhotos();
 </script>
 </body>
 </html>
