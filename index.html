@@ -86,7 +86,7 @@
         <button class="profile-btn" onclick="openTab('cabinet')" title="Открыть личный кабинет">
             <div class="ava" id="headAva">АС</div>
             <div style="text-align:left;">
-                <div id="headName" style="font-size:12px; font-weight:bold;">Сафаров А.</div>
+                <div id="headName" style="font-size:12px; font-weight:bold;">Сафаров Р.</div>
                 <div id="headStatus" style="font-size:10px; color:#f59e0b;">Покупатель</div>
             </div>
         </button>
@@ -124,7 +124,7 @@
         <div class="panel">
             <h3 style="margin:0 0 14px 0; color:#f59e0b; font-size:16px;">Данные владельца для оформления ЭПТС и договора купли-продажи</h3>
             <div class="form-grid">
-                <div><label>ФИО владельца (указывается в ПТС)</label><input type="text" id="ownerName" value="Сафаров Артём"></div>
+                <div><label>ФИО владельца (указывается в ПТС)</label><input type="text" id="ownerName" value="Сафаров Руслан"></div>
                 <div><label>Контактный телефон</label><input type="text" id="ownerPhone" value="+7 (914) 200-55-88"></div>
                 <div><label>Город регистрации</label><input type="text" id="ownerCity" value="Якутск"></div>
                 <div><label>Водительское удостоверение</label><input type="text" id="ownerLicense" value="99 24 581920"></div>
@@ -302,7 +302,7 @@
     }
 
     function saveOwner() {
-        const full = document.getElementById('ownerName').value.trim() || "Сафаров Артём";
+        const full = document.getElementById('ownerName').value.trim() || "Сафаров Руслан";
         const parts = full.split(' ');
         const ini = (parts[0]?.[0] || 'С') + (parts[1]?.[0] || 'А');
         document.getElementById('headAva').innerText = ini.toUpperCase();
@@ -454,7 +454,7 @@
     function buyCar(id) {
         const idx = cars.findIndex(c => c.id === id);
         const car = cars[idx];
-        const owner = document.getElementById('ownerName').value.trim() || "Сафаров Артём";
+        const owner = document.getElementById('ownerName').value.trim() || "Сафаров Руслан";
         if (balance < car.price) { alert('Недостаточно средств на балансе! Пополните кошелек в шапке.'); return; }
 
         balance -= car.price;
